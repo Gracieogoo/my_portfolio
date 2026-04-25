@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-border: var(--brand-border);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-text: var(--brand-text);
+  --color-brand-text-muted: var(--brand-text-muted);
+}
+
+:root {
+  --brand-bg: #000000;
+  --brand-surface: #0a0a0a;
+  --brand-border: #1a1a1a;
+  --brand-accent: #ffffff;
+  --brand-text: #ffffff;
+  --brand-text-muted: #888888;
+}
+
+[data-theme="light"] {
+  --brand-bg: #ffffff;
+  --brand-surface: #f4f4f5;
+  --brand-border: #e4e4e7;
+  --brand-accent: #000000;
+  --brand-text: #09090b;
+  --brand-text-muted: #71717a;
+}
+
+@layer base {
+  body {
+    background-color: var(--brand-bg);
+    color: var(--brand-text);
+    @apply antialiased transition-colors duration-300 selection:bg-brand-accent selection:text-white;
+  }
+}
+
+@layer components {
+  .bento-card {
+    background-color: var(--brand-surface);
+    border: 1px solid var(--brand-border);
+    @apply rounded-[2.5rem] p-8 overflow-hidden relative transition-all duration-300;
+  }
+
+  .bento-card-hover {
+    @apply hover:scale-[1.01];
+    &:hover {
+      border-color: var(--brand-accent);
+      opacity: 0.95;
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--brand-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--brand-border);
+  @apply rounded-full hover:bg-zinc-500 transition-colors;
+}
