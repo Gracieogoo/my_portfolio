@@ -9,6 +9,11 @@ export default function Contact() {
     { name: 'Github', icon: Github, value: 'Gracieogoo', href: 'https://github.com/Gracieogoo' },
   ];
 
+  const whatsappMessage = encodeURIComponent(
+    "Hi Ogochukwu, I saw your portfolio and would like to discuss a project."
+  );
+  const whatsappHref = `https://wa.me/2349068333702?text=${whatsappMessage}`;
+
   return (
     <section id="contact" className="py-6 px-6">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -59,11 +64,16 @@ export default function Contact() {
           <div>
             <h3 className="text-3xl font-semibold tracking-tighter mb-4">Ready to start?</h3>
             <p className="text-brand-text-muted text-sm mb-12 px-8 leading-relaxed">
-              Accepting new projects for Q3 2026. Let's discuss your vision.
+              Accepting new projects now. Let's discuss your vision.
             </p>
           </div>
-          <a href="mailto:msogochukwu11@gmail.com" className="w-full py-6 px-4 bg-brand-accent text-brand-bg font-bold rounded-[1.5rem] text-lg hover:opacity-90 transition-opacity shadow-2xl inline-block text-center">
-            Hit Me Up 
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-6 px-4 bg-brand-accent text-brand-bg font-bold rounded-[1.5rem] text-lg hover:opacity-90 transition-opacity shadow-2xl inline-block text-center"
+          >
+            Hit Me Up
           </a>
         </motion.div>
       </div>
